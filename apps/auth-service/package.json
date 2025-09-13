@@ -1,7 +1,13 @@
 {
   "name": "@saa-seshop/auth-service",
   "version": "0.0.1",
+  "type": "module",
   "private": true,
+  "scripts": {
+    "dev": "node src/main.ts",
+    "generate-swagger": "node src/swagger.mjs",
+    "build:with-swagger": "npm run generate-swagger && nx build auth-service"
+  },
   "nx": {
     "targets": {
       "build": {
@@ -20,7 +26,8 @@
           "main": "apps/auth-service/src/main.ts",
           "tsConfig": "apps/auth-service/tsconfig.app.json",
           "assets": [
-            "apps/auth-service/src/assets"
+            "apps/auth-service/src/assets",
+            "apps/auth-service/src/swagger-output.json"
           ],
           "esbuildOptions": {
             "sourcemap": true,
@@ -110,6 +117,7 @@
     }
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "swagger-jsdoc": "^6.2.8"
   }
 }
